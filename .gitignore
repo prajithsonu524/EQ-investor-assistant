@@ -1,0 +1,19 @@
+# secrets - never commit the API key
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# runtime state
+chat_history.db
+
+# local tooling
+.claude/
+.agentpeek
+.DS_Store
+
+# non-deliverable artifacts kept locally, not submitted
+archive/
