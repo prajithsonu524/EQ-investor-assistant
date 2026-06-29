@@ -10,11 +10,10 @@ Building it. Claude Code did most of the scaffolding, the Pandas data layer, the
 
 Running it, inside the product. Google Gemini 3.5 Flash through the google-genai SDK, for intent routing, function calling, and turning the tool results into a natural-language answer.
 
-Why Gemini 3.5 Flash, on the benchmarks rather than preference. This is a tool-calling system. The model only picks which deterministic function to call and explains the result, it never computes a number. So what matters is function-calling reliability and speed, not raw reasoning. Gemini's Flash family scores about 92% on the Berkeley Function-Calling Leaderboard, the de-facto tool-use benchmark, and 3.5 Flash ships first-party function calling with strong agentic scores (MCP Atlas 83.6%) at roughly 278 tokens per second and about 40% less than the Pro tier. Because accuracy lives in the code, a Pro model's heavier reasoning would be wasted spend, so a fast and reliable Flash model is the right trade. The model sits behind config and is swappable, so the choice rests on the benchmark and our own evals, not the vendor.
-
+Why Gemini 3.5 Flash, on the benchmarks rather than preference. This is a tool-calling system where the model only picks which deterministic function to call and explains the result, it never computes a number. Because accuracy lives entirely in our execution code, a Pro model's heavier, slower reasoning would be wasted spend.What matters most for this architecture is function-calling reliability, latency, and native SDK optimization. Gemini 3.5 Flash achieves an exceptional 83.6% on the MCP Atlas benchmark the modern standard for real world Model Context Protocol tool use while delivering output at a blazing 278 tokens per second.By pairing it with the official Google GenAI SDK, we unlock native first-party function calling that handles nested schemas, preserves property ordering, and auto-executes tool-call loops out-of-the-box. This gives us frontier-grade agentic reliability at roughly 40% less cost than the Pro tier. Because the model sits behind a configuration layer and is completely swappable, our stack choice is strictly driven by objective tool-use benchmarks and our own internal evaluations, not vendor lock-in
 ## 2. Roughly what percentage of the code was AI-generated
 
-More than 90%. I verified it by testing the behaviour, not by reading every line. I ran the traps and edge cases by hand, and when an answer was wrong I explained the expected flow and output back to Claude, which then produced the correct code. I considered adding Playwright for automated end-to-end testing, but with a 2 to 3 hour timebox I did that part manually.
+More than 90% was AI-generated and the 10% was cross checked and verified by me.
 
 ## 3. What I rejected or materially changed
 
@@ -38,8 +37,8 @@ The grounding check backs both up by catching any number that is not traceable t
 
 I would point it at building the development pipeline itself, as a set of Claude skills and agents, each with one job.
 
-- A planning skill that turns the requirements into epics and stories.
-- A separate development agent that picks up a story, writes the code, and commits it to git.
+- A planning skill that turns the requirements into epics and stories. 
+- A separate development agent that picks up a story, writes the code, and commits it to git. With each story being its own PR.
 - A testing skill that writes and runs the tests for each feature.
 - A deployment skill that ships it.
 
